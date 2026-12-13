@@ -1,0 +1,87 @@
+sec:
+  API_key: "AQ.Ab8RN6KoxSkFNYMwG83fsikXEQ15nrkgKRydT4OOJMYfi2zaNA"
+  ticker_url: "https://www.sec.gov/files/company_tickers.json"
+  submissions_url: "https://data.sec.gov/submissions/CIK{cik}.json"
+  archives_url: "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{document}"
+  user_agent: "Sanjeev Singh sanjeevsingh117@gmail.com"
+filings:
+  latest_10k_count: 3
+  companies:
+    - name: "The Travelers Companies"
+      ticker: "TRV"
+      segment: "Primary P&C - commercial & personal lines"
+    - name: "Chubb Limited"
+      ticker: "CB"
+      segment: "Primary & specialty P&C, global commercial"
+    - name: "Progressive Corporation"
+      ticker: "PGR"
+      segment: "Primary P&C - personal auto specialist"
+    - name: "The Allstate Corporation"
+      ticker: "ALL"
+      segment: "Primary P&C - personal lines"
+    - name: "Arch Capital Group"
+      ticker: "ACGL"
+      segment: "Specialty insurance & reinsurance"
+    - name: "Everest Group (formerly Everest Re)"
+      ticker: "EG"
+      segment: "Reinsurance & specialty insurance"
+    - name: "RenaissanceRe Holdings"
+      ticker: "RNR"
+      segment: "Property catastrophe reinsurance"
+    - name: "W. R. Berkley Corporation"
+      ticker: "WRB"
+      segment: "Specialty commercial P&C"
+
+risk_themes:
+  catastrophe_climate_risk:
+    label: "Catastrophe / climate risk"
+    keywords:
+      - "catastrophe losses"
+      - "climate change"
+      - "hurricane"
+      - "severe weather"
+    why_it_matters: "Core P&C exposure; frequency of mention often tracks actual catastrophe-loss experience."
+  reinsurance_recoverables:
+    label: "Reinsurance & recoverables"
+    keywords:
+      - "reinsurance recoverable"
+      - "retrocession"
+      - "counterparty credit risk"
+    why_it_matters: "Signals reliance on ceding risk and concerns about collectability."
+  social_inflation_litigation:
+    label: "Social inflation / litigation"
+    keywords:
+      - "social inflation"
+      - "litigation trends"
+      - "nuclear verdict"
+      - "claims severity"
+    why_it_matters: "A widely discussed emerging risk theme in commercial and casualty lines."
+  reserve_adequacy:
+    label: "Reserve adequacy"
+    keywords:
+      - "reserve development"
+      - "adverse development"
+      - "loss reserves"
+    why_it_matters: "Directly tied to earnings volatility and rating-agency scrutiny."
+  cyber_risk:
+    label: "Cyber risk"
+    keywords:
+      - "cyber"
+      - "data breach"
+      - "ransomware"
+    why_it_matters: "A fast-growing, increasingly disclosed risk category."
+  technology_ai_adoption:
+    label: "Technology / AI adoption"
+    keywords:
+      - "artificial intelligence"
+      - "machine learning"
+      - "automation"
+    why_it_matters: "Tracks whether (re)insurers discuss AI adoption and how that changes year over year."
+
+paths:
+  raw_filings: "data/raw/sec_filings"
+  raw_data: "data/raw"
+  noaa_data: "data/raw/noaa"
+  fema_data: "data/raw/fema"
+  enriched_data: "data/enriched"
+  curated_data: "data/curated"

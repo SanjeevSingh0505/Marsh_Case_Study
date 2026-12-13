@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec-10k-reporting"
+version = "0.1.0"
+description = "SEC 10-K filing ingestion and reporting utilities"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "PyYAML>=6.0",
+    "pyarrow>=14.0",
+    "plotly>=5.18",
+    "nbformat>=5.9",
+    "requests>=2.31",
+    "langchain-google-genai>=2.1",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["common_utils"]
