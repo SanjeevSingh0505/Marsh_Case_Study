@@ -1,0 +1,36 @@
+source:
+  noaa_storm_events_index: "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/"
+  details_file_prefix: "StormEvents_details-ftp_v1.0"
+  fema_disaster_declarations: "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries"
+
+analysis:
+  start_year: 2013
+  end_year: 2023
+  peril_filters:
+    "Hurricane / Tropical Storm":
+      event_types:
+        - "Hurricane (Typhoon)"
+        - "Tropical Storm"
+      states: [FLORIDA, TEXAS, LOUISIANA, NORTH CAROLINA, SOUTH CAROLINA]
+    "Thunderstorm Wind / Hail":
+      event_types:
+        - "Thunderstorm Wind"
+        - "Hail"
+      states: [TEXAS, COLORADO, NEBRASKA, KANSAS, ILLINOIS, OKLAHOMA]
+    "Flood / Flash Flood":
+      event_types:
+        - "Flood"
+        - "Flash Flood"
+      states: [TEXAS, LOUISIANA, PENNSYLVANIA, NEW JERSEY, KENTUCKY]
+
+paths:
+  raw_data: "data/raw"
+  noaa_data: "data/raw/noaa"
+  fema_data: "data/raw/fema"
+  enriched_data: "data/enriched"
+  curated_data: "data/curated"
+
+download:
+  index_timeout_seconds: 60
+  file_timeout_seconds: 120
+  fema_page_size: 1000

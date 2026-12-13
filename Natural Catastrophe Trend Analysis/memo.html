@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storm Risk Brief, 2013–2023</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 36px 18px;
+      background: #f1f5f9;
+      color: #243449;
+      font: 15px/1.6 "Segoe UI", Arial, sans-serif;
+    }
+    .memo {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 34px 40px;
+      background: #fff;
+      border: 1px solid #dce5ee;
+      border-top: 5px solid #287d78;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(30, 55, 80, 0.08);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #287d78;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: #17365d;
+      font-size: 1.9rem;
+      line-height: 1.2;
+    }
+    .subtitle { margin: 9px 0 22px; color: #65748a; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 24px;
+    }
+    .stat {
+      padding: 14px 16px;
+      background: #f4f8fb;
+      border: 1px solid #e1eaf1;
+      border-radius: 8px;
+    }
+    .stat strong {
+      display: block;
+      color: #1d5d69;
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+    .stat span { color: #526276; font-size: 0.9rem; }
+    h2 { margin: 22px 0 6px; color: #24527a; font-size: 1.05rem; }
+    p { margin: 10px 0; }
+    a { color: #176f78; font-weight: 600; text-decoration-thickness: 1px; }
+    .callout {
+      margin: 22px 0 16px;
+      padding: 14px 18px;
+      background: #eef8f4;
+      border-left: 4px solid #2d7a67;
+      border-radius: 0 8px 8px 0;
+    }
+    .callout strong { color: #205e54; }
+    .scope { margin-top: 20px; color: #68778a; font-size: 0.86rem; }
+    @media (max-width: 560px) {
+      .memo { padding: 26px 22px; }
+      .stats { grid-template-columns: 1fr; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="memo">
+    <header>
+      <p class="eyebrow">Risk brief · NOAA reports</p>
+      <h1>Many storms, very different losses</h1>
+      <p class="subtitle">Selected states · 2013–2023</p>
+    </header>
+
+    <div class="stats" aria-label="Storm report counts">
+      <div class="stat">
+        <strong>~76K</strong>
+        <span>hail and damaging-wind reports</span>
+      </div>
+      <div class="stat">
+        <strong>&lt;2K</strong>
+        <span>hurricane and tropical-storm reports</span>
+      </div>
+    </div>
+
+    <section>
+      <h2>How often is not the same as how costly</h2>
+      <p>
+        The <a href="analysis_output/annual_event_count_by_peril.html">event-count chart</a>
+        shows hail and damaging wind are the most common types of storm in this
+        sample. The <a href="analysis_output/event_frequency_vs_average_damage.html">counts-and-average-damage chart</a>
+        adds the other half of the story: these events happen often, but their
+        average reported damage is generally lower. Floods and hurricanes are
+        less common, yet individual events can cause much larger losses.
+      </p>
+      <p>
+        Across reports with a damage amount, the average was about
+        <strong>$260K</strong> for hail and wind,         <strong>$4.4M</strong> for
+        floods, and <strong>$49M</strong> for hurricanes. High report counts
+        and high damage per report are different kinds of risk.
+      </p>
+      <p>
+        The <a href="analysis_output/annual_total_damage_by_peril.html">yearly damage chart</a>
+        shows reported damage totals of about <strong>$68B</strong> for
+        hurricanes, <strong>$60B</strong> for floods, and
+        <strong>$15B</strong> for hail and wind across the study period. The
+        biggest flood-loss year was 2017; hurricane losses peaked in 2020.
+        Hail and wind create many more reports, while floods and hurricanes
+        drive the largest financial spikes.
+      </p>
+    </section>
+
+    <aside class="callout">
+      <strong>Fastest-growing risk area:</strong> Hurricane and tropical-storm
+      reports doubled over the study period, the fastest rise by percentage,
+      but from a small starting count. Hail and damaging wind remain the most
+      common and added more reports overall.
+    </aside>
+
+    <p>
+      Texas had the most reports. Activity tends to peak in May for hail and
+      wind, July for floods, and September for hurricanes, helping teams plan
+      seasonal readiness.
+    </p>
+
+    <p class="scope">
+      These findings describe NOAA reports from the selected states, not insured
+      claims or a national loss estimate.
+    </p>
+  </main>
+</body>
+</html>
