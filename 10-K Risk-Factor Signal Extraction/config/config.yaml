@@ -1,5 +1,5 @@
 sec:
-  API_key: "put your SEC API key here"
+  API_key: "google API key here"
   ticker_url: "https://www.sec.gov/files/company_tickers.json"
   submissions_url: "https://data.sec.gov/submissions/CIK{cik}.json"
   archives_url: "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{document}"
