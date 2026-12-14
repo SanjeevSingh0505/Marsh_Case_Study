@@ -1,5 +1,5 @@
 sec:
-  API_key: "AQ.Ab8RN6JjiuO-kRibN1hmuDAeNHnfhx5sWiaPT8yek8rjAUWyeA"
+  API_key: "put your SEC API key here"
   ticker_url: "https://www.sec.gov/files/company_tickers.json"
   submissions_url: "https://data.sec.gov/submissions/CIK{cik}.json"
   archives_url: "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{document}"
