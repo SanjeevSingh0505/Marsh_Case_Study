@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memo | U.S. Storm Event Patterns: Frequency and Reported Damage</title>
+  <style>
+    @page {
+      size: 8.5in 8.25in;
+      margin: 0.25in 0.35in;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 26px;
+      background: #fff;
+      color: #293548;
+      font: 14px/1.5 "Segoe UI", Arial, sans-serif;
+    }
+    .memo {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .memo-title {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #477fd1;
+      color: #153b59;
+    }
+    .memo-label {
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      color: #153b59;
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+    .executive { margin: 16px 0 18px; }
+    h2 {
+      margin: 18px 0 8px;
+      color: #153b59;
+      font-size: 1.1rem;
+    }
+    p { margin: 10px 0; }
+    a {
+      color: #176f78;
+      font-weight: 600;
+      text-decoration-thickness: 1px;
+    }
+    a.table-link,
+    a.seasonality-link {
+      color: #fff;
+    }
+    a.seasonality-link {
+      color: #153b59;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th,
+    td {
+      padding: 4px 10px;
+      border: 1px solid #222;
+      text-align: left;
+    }
+    th {
+      background: #153b59;
+      color: #fff;
+    }
+    .note {
+      margin-top: 3px;
+      font-size: 0.84rem;
+      font-style: italic;
+    }
+    .key-fact { margin: 12px 0; }
+    .scope {
+      margin-top: 16px;
+      color: #59677a;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 600px) {
+      body { padding: 16px; }
+      .memo-title { gap: 8px; }
+      .memo-label { font-size: 1.2rem; }
+      h1 { font-size: 1.15rem; }
+      table { font-size: 0.82rem; }
+      th,
+      td { padding: 4px 6px; }
+    }
+    @media print {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+      .memo { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="memo">
+    <header>
+      <div class="memo-title">
+        <span class="memo-label">MEMO</span>
+        <span aria-hidden="true">|</span>
+        <h1>U.S. Storm Event Patterns: Frequency and Reported Damage</h1>
+      </div>
+    </header>
+
+    <p class="executive">
+      <strong>Executive takeaway.</strong> Across 91,814 NOAA storm-event
+      records (2013–2023), hail and thunderstorm wind account for most reports,
+      while flood and hurricane-related perils account for about 90% of
+      recorded property and crop damage. Frequency and financial severity
+      should be assessed separately when setting insurance priorities.
+    </p>
+
+    <section>
+      <h2>What the data shows</h2>
+      <div class="table-wrap">
+        <table aria-label="NOAA storm peril counts and reported damage">
+          <thead>
+            <tr>
+              <th>Peril group</th>
+              <th><a class="table-link" href="analysis_output/annual_event_count_by_peril.html">Reports</a></th>
+              <th><a class="table-link" href="analysis_output/annual_total_damage_by_peril.html">Total damage</a></th>
+              <th>Avg. / reported*</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Flood / Flash Flood</td>
+              <td>13,619</td>
+              <td>$59.66B</td>
+              <td>$4.38M</td>
+            </tr>
+            <tr>
+              <td>Hurricane / Tropical Storm</td>
+              <td>1,758</td>
+              <td>$67.76B</td>
+              <td>$48.82M</td>
+            </tr>
+            <tr>
+              <td>Thunderstorm Wind / Hail</td>
+              <td>76,437</td>
+              <td>$14.94B</td>
+              <td>$263K</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        *Average combines property and crop damage for records with at least one
+        numeric damage field (including reported zero); records with both fields
+        blank are excluded.
+      </p>
+      <p class="key-fact">
+        <strong>Frequency trend:</strong> Between the 2013 and 2023 endpoints,
+        hurricane / tropical-storm reports doubled; hail/wind added the most
+        reports (+3,303), while flood reports declined. This is a frequency and
+        severity split, not a uniform upward trend.
+      </p>
+      <p class="key-fact">
+        <strong>Peak annual reported damage:</strong> Flood / Flash Flood
+        peaked in 2017 at <strong>$43.74B</strong>, 73% of its period total.
+        Hurricane / Tropical Storm peaked in 2020 at <strong>$17.16B</strong>
+        (25%); Thunderstorm Wind / Hail peaked in 2016 at
+        <strong>$3.42B</strong> (23%). These historical peaks show how
+        concentrated reported damage can be in a single year; they are not
+        forecasts.
+      </p>
+      <p class="key-fact">
+        <strong>Geographic concentration:</strong> The state/year heatmap shows
+        Texas had the most reports in the selected sample (27,934), followed by
+        Kansas (16,482). South Carolina had the fewest (276). These counts
+        reflect the selected state/peril filters, not exposure-adjusted risk.
+      </p>
+      <p class="key-fact">
+        <strong><a class="seasonality-link" href="analysis_output/seasonal_distribution_by_peril.html">Seasonality analysis</a>:</strong>
+        Event counts peak in May for hail/wind, July for floods, and September
+        for hurricanes. These historical peaks are planning context, not a
+        forecast.
+      </p>
+    </section>
+
+    <p class="scope">
+      Scope: 13 states across peril-specific samples (Hurricane: FL, TX, LA, NC,
+      SC; Wind/Hail: TX, CO, NE, KS, IL, OK; Flood: TX, LA, PA, NJ, KY),
+      2013–2023. Damage figures are NOAA-reported property and crop estimates
+      in nominal dollars.
+    </p>
+  </main>
+</body>
+</html>

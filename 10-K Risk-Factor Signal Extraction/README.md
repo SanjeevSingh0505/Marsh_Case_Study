@@ -1,43 +1,25 @@
-# NOAA and FEMA Storm Risk Case Study
+# SEC 10-K Risk-Factor Signal Extraction
 
-This project downloads NOAA storm-event and FEMA disaster-declaration data, prepares an enriched NOAA dataset, and produces peril metrics and interactive charts for 2013-2023.
+This project analyzes Item 1A risk-factor language in 10-K filings for eight configured insurers over reporting years 2023-2025. It provides two approaches: regex-based keyword counts and Gemini-based semantic theme counts.
 
-## Data engineering flow
-
-```text
-NOAA Storm Events index
-    -> data/raw/noaa/                 Original yearly gzip CSVs
-    -> NOAA preprocessing             Filter perils/states; parse damage
-    -> data/enriched/                 Cleaned NOAA Parquet
-    -> NOAA metric analysis
-       -> data/curated/               Metric Parquet tables
-       -> analysis_output/            Interactive Plotly charts
-
-FEMA Disaster Declarations API
-    -> data/raw/fema/                 Paginated API results as CSV
-```
-
-The FEMA download is a separate ingestion flow. It currently does not join FEMA declarations to NOAA events or feed the NOAA metric notebook.
-
-## Project layout
+## Folder guide
 
 | Path | Purpose |
 | --- | --- |
-| `config/config.yaml` | Source URLs, analysis years, peril/event/state filters, data paths, and download settings. |
-| `data/raw/noaa/` | Original NOAA yearly `StormEvents_details` gzip CSV files. |
-| `data/raw/fema/` | FEMA `DisasterDeclarationsSummaries.csv` downloaded from the API. |
-| `data/enriched/` | Filtered and cleaned NOAA dataset, stored as `noaa_storm_events.parquet`. |
-| `data/curated/` | Analysis-ready metric tables, each stored as a separate Parquet file. |
-| `analysis_output/` | Interactive chart HTML files and the shared Plotly JavaScript runtime. |
-| `notebook/` | Jupyter notebooks for NOAA/FEMA ingestion, NOAA processing, and metric analysis. |
-| `src/noaa_storm_events/` | Shared configuration, project-path, and damage-parsing helpers. |
-| `src/` | Reusable NOAA and FEMA ingestion/preprocessing Python scripts. |
-| `memo.html` | Plain-English summary of the risk findings. |
-| `assumption.md` | Data-source and damage-parsing assumptions. |
+| `config/config.yaml` | SEC source settings, company/ticker list, risk themes, and API configuration. |
+| `data/raw/sec_filings/` | Downloaded SEC 10-K filing HTML. |
+| `data/enriched/` | Extracted Item 1A text and filing metadata (`sec_item_1a_risk_factors.parquet`). |
+| `data/curated/` | Keyword and semantic theme-count tables, including per-1,000-word rates. |
+| `analysis_output/` | Interactive Plotly charts. |
+| `genAi_prompts/` | Prompt template used for semantic theme extraction. |
+| `notebook/` | Regex and GenAI analysis notebooks. |
+| `src/` | SEC filing ingestion, Item 1A extraction, and shared utilities. |
+| `10-K Risk-Factor Signal Extraction_Memo.html` / `_memo.pdf` | Executive summary of the findings. |
+| `assumption.md` | Analysis scope and interpretation notes. |
 
-## Setup
+## Run on a new system
 
-Use Python 3.10 or newer. From this project directory, create and activate a virtual environment and install the project dependencies:
+Requirements: Python 3.10 or newer, internet access, and the VS Code Jupyter extension (or another Jupyter frontend). From this project directory, create an isolated environment and install the project:
 
 ```powershell
 py -3 -m venv .venv
@@ -47,25 +29,17 @@ python -m pip install -e .
 python -m pip install ipykernel
 ```
 
-Open this directory as the VS Code workspace. Select the `.venv` Python interpreter as the notebook kernel. The project dependencies include pandas, PyYAML, PyArrow, Plotly, and nbformat; `ipykernel` enables that environment to run notebooks.
+Set `sec.user_agent` in `config/config.yaml` to an appropriate contact string for SEC requests. To run the GenAI notebook, provide your own Google Gemini API key in the local `sec.API_key` setting. Keep credentials private; do not email or commit a populated secret value.
 
-## Run the pipeline
+Open this project directory in VS Code, select `.venv` as the notebook kernel, and run the notebooks from top to bottom:
 
-Run notebook cells from top to bottom:
+1. `notebook/10k_filing_exploratory_analysis_regEx.ipynb` produces the keyword-based results.
+2. `notebook/10k_filing_exploratory_analysis_genAI.ipynb` uses the Gemini API and `genAi_prompts/risk_extraction_prompt.text` to produce semantic results. Its model calls may be subject to API quotas or charges.
 
-1. **`notebook/noaa_data_ingestion.ipynb`** - Reads the NOAA file index, selects the latest listed details CSV for each configured year, and downloads it to `data/raw/noaa/`. Existing non-empty files are reused.
-2. **`notebook/fema_data_ingestion.ipynb`** - Optional, independent FEMA ingestion. Pages through the API using the configured page size and verifies the downloaded record count before saving the CSV.
-3. **`notebook/noaa_data_preprocessing.ipynb`** - Loads NOAA gzip CSVs, applies the configured event-type and state filters, converts `DAMAGE_PROPERTY` and `DAMAGE_CROPS` to numeric dollars, and writes the enriched Parquet file.
-4. **`notebook/noaa_exploratory_analysis.ipynb`** - Reads the enriched Parquet, calculates metrics, exports curated Parquet tables to `data/curated/`, and saves interactive charts to `analysis_output/`.
+Both notebooks run the shared SEC ingestion and Item 1A extraction scripts. Existing project data may be refreshed from SEC when the ingestion scripts run; data and chart exports are written under the folders described above.
 
-The analysis notebook creates annual event counts and damage totals by peril, annual damage by type, event counts by state/year, state totals, state/year heatmap data, seasonality metrics, and average reported damage per event. Its export cells write the tables and charts when the notebook is run.
+## Outputs and interpretation
 
-## Outputs
+Open the chart HTML files in `analysis_output/` in a browser. The curated Parquet tables are in `data/curated/`; memo HTML and PDF files are in the project root.
 
-Curated tables include `annual_event_count_peril.parquet`, `annual_total_damage.parquet`, `annual_damage_long.parquet`, `events_per_state_year.parquet`, `state_totals.parquet`, `state_year_counts.parquet`, `seasonality_profile.parquet`, `seasonality_plot_data.parquet`, and `average_damage_per_event.parquet`.
-
-Open the `.html` files under `analysis_output/` in a browser to explore the Plotly charts. The local `plotly.min.js` file lets the charts render without fetching the library from a CDN.
-
-## Analysis scope and assumptions
-
-The analysis years, event types, and states are controlled by `config/config.yaml`. It is a filtered NOAA sample, not a national exposure-adjusted loss study. Damage values with `K`, `M`, and `B` suffixes are interpreted as thousands, millions, and billions of dollars. Blank damage remains null; explicit zero remains zero. See `assumption.md` for additional source and parsing assumptions.
+Theme counts describe language in regulatory disclosures, not measured exposure, losses, or proof that an insurer's underlying risk changed. Read the assumptions before interpreting differences between companies or years.

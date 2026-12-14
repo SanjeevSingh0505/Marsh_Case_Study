@@ -1,43 +1,25 @@
 # NOAA and FEMA Storm Risk Case Study
 
-This project downloads NOAA storm-event and FEMA disaster-declaration data, prepares an enriched NOAA dataset, and produces peril metrics and interactive charts for 2013-2023.
+This project analyzes NOAA storm-event frequency and reported property/crop damage for configured perils and states over 2013-2023. FEMA disaster declarations are downloaded as a separate dataset; they are not joined to the NOAA analysis.
 
-## Data engineering flow
-
-```text
-NOAA Storm Events index
-    -> data/raw/noaa/                 Original yearly gzip CSVs
-    -> NOAA preprocessing             Filter perils/states; parse damage
-    -> data/enriched/                 Cleaned NOAA Parquet
-    -> NOAA metric analysis
-       -> data/curated/               Metric Parquet tables
-       -> analysis_output/            Interactive Plotly charts
-
-FEMA Disaster Declarations API
-    -> data/raw/fema/                 Paginated API results as CSV
-```
-
-The FEMA download is a separate ingestion flow. It currently does not join FEMA declarations to NOAA events or feed the NOAA metric notebook.
-
-## Project layout
+## Folder guide
 
 | Path | Purpose |
 | --- | --- |
-| `config/config.yaml` | Source URLs, analysis years, peril/event/state filters, data paths, and download settings. |
-| `data/raw/noaa/` | Original NOAA yearly `StormEvents_details` gzip CSV files. |
-| `data/raw/fema/` | FEMA `DisasterDeclarationsSummaries.csv` downloaded from the API. |
-| `data/enriched/` | Filtered and cleaned NOAA dataset, stored as `noaa_storm_events.parquet`. |
-| `data/curated/` | Analysis-ready metric tables, each stored as a separate Parquet file. |
-| `analysis_output/` | Interactive chart HTML files and the shared Plotly JavaScript runtime. |
-| `notebook/` | Jupyter notebooks for NOAA/FEMA ingestion, NOAA processing, and metric analysis. |
-| `src/noaa_storm_events/` | Shared configuration, project-path, and damage-parsing helpers. |
-| `src/` | Reusable NOAA and FEMA ingestion/preprocessing Python scripts. |
-| `memo.html` | Plain-English summary of the risk findings. |
+| `config/config.yaml` | Source locations, years, event/peril/state filters, data paths, and download settings. |
+| `data/raw/noaa/` | Original annual NOAA Storm Events detail files (`.csv.gz`). |
+| `data/raw/fema/` | FEMA `DisasterDeclarationsSummaries.csv` downloaded from the public API. |
+| `data/enriched/` | Filtered and cleaned NOAA events (`noaa_storm_events.parquet` and CSV). |
+| `data/curated/` | Analysis-ready metric tables in Parquet format. |
+| `analysis_output/` | Interactive Plotly charts and the local Plotly JavaScript runtime. |
+| `notebook/` | `noaa_exploratory_analysis.ipynb`, which runs ingestion, preprocessing, analysis, and exports. |
+| `src/` | Reusable NOAA/FEMA ingestion, preprocessing, and helper code. |
+| `Natural Catastrophe Trend Analysis_Memo.html` and `Natural Catastrophe Trend Analysis_memo.pdf` | Executive summary of the findings. |
 | `assumption.md` | Data-source and damage-parsing assumptions. |
 
-## Setup
+## Run on a new system
 
-Use Python 3.10 or newer. From this project directory, create and activate a virtual environment and install the project dependencies:
+Requirements: Python 3.10 or newer, internet access, and the VS Code Jupyter extension (or another Jupyter frontend). From this project directory, create an isolated environment and install the project:
 
 ```powershell
 py -3 -m venv .venv
@@ -47,25 +29,12 @@ python -m pip install -e .
 python -m pip install ipykernel
 ```
 
-Open this directory as the VS Code workspace. Select the `.venv` Python interpreter as the notebook kernel. The project dependencies include pandas, PyYAML, PyArrow, Plotly, and nbformat; `ipykernel` enables that environment to run notebooks.
+Open this project directory in VS Code, select `.venv` as the notebook kernel, and run `notebook/noaa_exploratory_analysis.ipynb` from top to bottom. Its setup cell runs the NOAA download, FEMA download, and NOAA preprocessing scripts before loading `data/enriched/noaa_storm_events.parquet`.
 
-## Run the pipeline
+The notebook needs network access to NOAA's Storm Events index and the FEMA Disaster Declarations API. No LLM or API key is required. FEMA data is fetched independently and is not used in the NOAA trend calculations.
 
-Run notebook cells from top to bottom:
+## Outputs and interpretation
 
-1. **`notebook/noaa_data_ingestion.ipynb`** - Reads the NOAA file index, selects the latest listed details CSV for each configured year, and downloads it to `data/raw/noaa/`. Existing non-empty files are reused.
-2. **`notebook/fema_data_ingestion.ipynb`** - Optional, independent FEMA ingestion. Pages through the API using the configured page size and verifies the downloaded record count before saving the CSV.
-3. **`notebook/noaa_data_preprocessing.ipynb`** - Loads NOAA gzip CSVs, applies the configured event-type and state filters, converts `DAMAGE_PROPERTY` and `DAMAGE_CROPS` to numeric dollars, and writes the enriched Parquet file.
-4. **`notebook/noaa_exploratory_analysis.ipynb`** - Reads the enriched Parquet, calculates metrics, exports curated Parquet tables to `data/curated/`, and saves interactive charts to `analysis_output/`.
+The notebook writes metric tables to `data/curated/` and interactive charts to `analysis_output/`. Open the chart HTML files in a browser; the bundled Plotly JavaScript allows them to render offline.
 
-The analysis notebook creates annual event counts and damage totals by peril, annual damage by type, event counts by state/year, state totals, state/year heatmap data, seasonality metrics, and average reported damage per event. Its export cells write the tables and charts when the notebook is run.
-
-## Outputs
-
-Curated tables include `annual_event_count_peril.parquet`, `annual_total_damage.parquet`, `annual_damage_long.parquet`, `events_per_state_year.parquet`, `state_totals.parquet`, `state_year_counts.parquet`, `seasonality_profile.parquet`, `seasonality_plot_data.parquet`, and `average_damage_per_event.parquet`.
-
-Open the `.html` files under `analysis_output/` in a browser to explore the Plotly charts. The local `plotly.min.js` file lets the charts render without fetching the library from a CDN.
-
-## Analysis scope and assumptions
-
-The analysis years, event types, and states are controlled by `config/config.yaml`. It is a filtered NOAA sample, not a national exposure-adjusted loss study. Damage values with `K`, `M`, and `B` suffixes are interpreted as thousands, millions, and billions of dollars. Blank damage remains null; explicit zero remains zero. See `assumption.md` for additional source and parsing assumptions.
+The analysis is limited to the configured event types, perils, and states in `config/config.yaml`. It is not a national exposure-adjusted estimate or an insured-loss analysis. See `assumption.md` for details.

@@ -8,7 +8,10 @@ from common_utils import extract_item_1a, get_project_root
 PROJECT_DIR = get_project_root()
 FILING_DIR = PROJECT_DIR / "data" / "raw" / "sec_filings"
 ENRICHED_DIR = PROJECT_DIR / "data" / "enriched"
+CURATION_DIR = PROJECT_DIR / "data" / "curated"
 OUTPUT_PATH = ENRICHED_DIR / "sec_item_1a_risk_factors.parquet"
+OUTPUT_CURATION_PATH = CURATION_DIR / "sec_item_1a_syntatic_theme_frequency.parquet"
+
 
 files = sorted(FILING_DIR.glob("*.html"))
 if not files:
@@ -115,6 +118,7 @@ for theme_column, patterns in theme_patterns.items():
 output_columns = ["file_name", "year", "word_count", "item_1a_text", *output_theme_columns]
 df = df[output_columns]
 df.to_parquet(OUTPUT_PATH, index=False)
+df.to_parquet(OUTPUT_CURATION_PATH, index=False)
 
 print(f"Updated {OUTPUT_PATH} with year, word count, and {len(theme_patterns)} normalized theme columns.")
 print(df[["file_name", "year", "word_count", *output_theme_columns]].to_string(index=False))
